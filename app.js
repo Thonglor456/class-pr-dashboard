@@ -164,7 +164,7 @@
 
 (() => {
   const F = window.pcFmt;
-  const LIMIT = 12;
+  const LIMIT = Infinity;
   const one = (name, id, field, fmt) => dash.draw(name, (el) => {
     const d = dash.data(id);
     if (d.status !== 'loading') el.classList.remove('dash-skeleton');
@@ -322,6 +322,10 @@
       return card;
     }));
   });
+
+  const count = (test) => (el) => { const d = dash.data('clips'); el.textContent = d.status === 'ok' ? d.data.filter(test).length : '—'; };
+  dash.draw('n-spent', count((r) => r.spend > 0));
+  dash.draw('n-wait', count((r) => !(r.spend > 0)));
 
   dash.draw('waiting', (el) => {
     const d = dash.data('clips');

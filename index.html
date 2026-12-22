@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <script defer src="d3.min.js"></script>
-<script defer src="app.js?v=4"></script>
+<script defer src="app.js?v=5"></script>
 </head>
 <body>
 
@@ -20,7 +20,7 @@
   <header id="top">
     <p class="pc-stamp"><span class="pc-brand">Class Clinic</span><span>อัปเดตล่าสุด <b data-draw="stamp">—</b></span></p>
     <h1>แอดเจนโค้ด TikTok ธันวาคม 2026</h1>
-    <p class="pc-lede" id="takeaway" lang="th">เดือนนี้ยิงไป <b data-draw="t-n" class="dash-skeleton">—</b> คลิป</p>
+    <p class="pc-lede" id="takeaway" lang="th">เดือนนี้ยิงไป <b data-draw="t-n" class="dash-skeleton">—</b> คลิป คลิปที่คนดูเยอะสุดคือ <b data-draw="t-top" class="dash-skeleton">—</b> <b data-draw="t-topv" class="dash-skeleton">—</b> วิว</p>
   </header>
   <p class="pc-load-error" hidden>โหลดตัวเลขไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง</p>
 
@@ -38,13 +38,19 @@
     <div class="pc-panel" id="kpi-views">
       <div class="pc-kpi-label">วิวที่ดูถึง 6 วินาที</div>
       <div class="pc-kpi-value dash-skeleton" data-draw="k-ev">—</div>
-      <div class="pc-kpi-note">นับเฉพาะคนที่ดูนานถึง 6 วินาที</div>
+      <div class="pc-kpi-note">เฉลี่ยวิวละ <span data-draw="k-cpv">—</span> บาท</div>
     </div>
     <div class="pc-panel" id="kpi-follows">
       <div class="pc-kpi-label">ผู้ติดตามใหม่</div>
       <div class="pc-kpi-value dash-skeleton" data-draw="k-fol">—</div>
       <div class="pc-kpi-note">กดติดตามหลังเห็นแอด</div>
     </div>
+  </section>
+
+  <section class="pc-panel" id="ranking">
+    <h2>10 คลิปที่คนดูเยอะสุด</h2>
+    <p class="pc-sub">แท่งคือวิวทั้งหมดของคลิป ตัวเลขเดียวกับในการ์ดด้านล่าง</p>
+    <div class="pc-rank" data-draw="rank"></div>
   </section>
 
   <section class="pc-panel" id="daily">
@@ -59,6 +65,7 @@
           <th>ค่าแอด (บาท)</th>
           <th>วิวทั้งหมด</th>
           <th>วิว 6 วิ</th>
+          <th>บาทต่อวิว 6 วิ</th>
           <th>ติดตามใหม่</th>
         </tr></thead>
         <tbody data-draw="groups"></tbody>
@@ -82,6 +89,7 @@
           <option value="spend">ค่าแอดมากสุด</option>
           <option value="video_plays">วิวทั้งหมดมากสุด</option>
           <option value="engaged_view">วิว 6 วิ มากสุด</option>
+          <option value="cpv">บาทต่อวิว ถูกสุด</option>
           <option value="follows">ติดตามใหม่มากสุด</option>
           <option value="started">เริ่มล่าสุด</option>
         </select>
@@ -100,7 +108,7 @@
   <details id="notes" class="pc-notes">
     <summary>ตัวเลขมาจากไหน และแต่ละกลุ่มคืออะไร</summary>
     <p class="pc-sub">ตัวเลขมาจากรายงานใน TikTok Ads อัปเดตวันละครั้งช่วงเช้า เวลาอัปเดตล่าสุดอยู่ด้านบนของหน้า</p>
-    <p class="pc-sub">KOL ตัวใหญ่ คือแคมเปญแยก วันละ 200 บาท (Janlo Talks งบรวม 3,000 บาท) · PR ปกติ คือโค้ด PR ทุกแคมเปญของเดือนนี้ ตั้งแต่ 22 ธ.ค. ล็อกงบคลิปละ 500 บาท · Class Go คือโค้ดของ Class Go ทุกแคมเปญ · โพสต์รูป คือแคมเปญ Reach 2 รอบ งบ 500 และ 1,000 บาท วัดจากจำนวนครั้งที่เห็นแอด</p>
+    <p class="pc-sub">KOL ตัวใหญ่ คือแคมเปญแยก วันละ 200 บาท (Janlo Talks งบรวม 3,000 บาท) · PR ปกติ คือโค้ด PR ทุกแคมเปญของเดือนนี้ ตั้งแต่ 22 ธ.ค. ล็อกงบคลิปละ 500 บาท · Class Go คือโค้ดของ Class Go ทุกแคมเปญ · โพสต์รูป คือแคมเปญ Reach 2 รอบ งบ 500 และ 1,000 บาท วัดจากจำนวนครั้งที่เห็นแอด จึงไม่เทียบบาทต่อวิว</p>
     <p class="pc-sub">หน้านี้นับเฉพาะแอดที่ยิงจากโค้ดของครีเอเตอร์ ไม่รวมคลิปของเพจเองและแอดไลฟ์</p>
   </details>
 </main>

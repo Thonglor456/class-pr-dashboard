@@ -62,7 +62,7 @@
 
   dash.calc('clips', {
     title: 'แต่ละคลิป (รวมทุกแคมเปญ)',
-    description: 'รวมแอดที่ใช้คลิปเดียวกัน (รูปปกเดียวกัน) เป็นแถวเดียว ชื่อกลุ่มแสดงเฉพาะกลุ่มที่ใช้เงินแล้ว; บาท/วิว = ค่าแอด ÷ วิว 6 วิ; วิวต่อ 100 บาท = วิว 6 วิ ÷ ค่าแอด × 100 (ไม่คิดกับโพสต์รูป)',
+    description: 'รวมแอดที่ใช้คลิปเดียวกัน (รูปปกเดียวกัน) เป็นแถวเดียว ชื่อกลุ่มแสดงเฉพาะกลุ่มที่ใช้เงินแล้ว; บาท/วิว = ค่าแอด ÷ วิว 6 วิ',
     inputs: ['board'],
     fn: (board) => {
       const m = new Map();
@@ -76,9 +76,18 @@
       }
       return [...m.values()].map((c) => ({...c,
         spend: Math.round(c.spend * 100) / 100,
-        cost_per_view: !c.photo && c.engaged_view > 0 ? Math.round(c.spend / c.engaged_view * 1000) / 1000 : null,
-        per100: !c.photo && c.spend > 0 ? Math.round(c.engaged_view / c.spend * 100) : null
+        cost_per_view: !c.photo && c.engaged_view > 0 ? Math.round(c.spend / c.engaged_view * 1000) / 1000 : null
       }));
+    }
+  });
+
+  dash.calc('best', {
+    title: 'จำนวนคลิปและคลิปที่คนดูเยอะสุด',
+    description: 'คลิปวิดีโอที่มีวิวทั้งหมดมากสุด',
+    inputs: ['clips'],
+    fn: (clips) => {
+      const top = clips.filter((c) => !c.photo).sort((a, b) => b.video_plays - a.video_plays)[0];
+      return [{clips: clips.length, top: top ? top.name : null, topv: top ? top.video_plays : null}];
     }
   });
 
@@ -159,10 +168,13 @@
     if (d.status !== 'ok' || !d.data || !d.data[0] || d.data[0][field] == null) { el.textContent = '—'; return; }
     el.textContent = fmt(d.data[0][field]);
   });
-  dash.draw('t-n', (el) => { const d = dash.data('clips'); if (d.status !== 'loading') el.classList.remove('dash-skeleton'); el.textContent = d.status === 'ok' ? F.int(d.data.length) : '—'; });
+  one('t-n', 'best', 'clips', F.int);
+  one('t-top', 'best', 'top', String);
+  one('t-topv', 'best', 'topv', F.int);
   one('k-spend', 'totals', 'spend', F.baht);
   one('k-vp', 'totals', 'video_plays', F.int);
   one('k-ev', 'totals', 'engaged_view', F.int);
+  one('k-cpv', 'totals', 'cost_per_view', F.cpv);
   one('k-fol', 'totals', 'follows', F.int);
 
   const stamp = (full) => (el) => {
@@ -183,16 +195,36 @@
   const day = (s) => s ? 'เริ่ม ' + (+s.slice(8, 10)) + ' ธ.ค.' : '';
   const fallback = (el, d, msg) => { el.replaceChildren(make('p', 'pc-empty', d.status === 'error' ? msg : '—')); };
 
+  dash.draw('rank', (el) => {
+    const d = dash.data('clips');
+    if (d.status !== 'ok') { fallback(el, d, 'โหลดอันดับคลิปไม่สำเร็จ'); return; }
+    const rows = d.data.filter((r) => !r.photo && r.video_plays > 0).sort((a, c) => c.video_plays - a.video_plays).slice(0, 10);
+    if (!rows.length) { el.replaceChildren(make('p', 'pc-empty', 'ยังไม่มีคลิปที่มีวิว')); return; }
+    const max = rows[0].video_plays;
+    el.replaceChildren(...rows.map((r) => {
+      const row = make('div', 'pc-row pc-good');
+      const who = make('div'); who.append(make('div', 'pc-name', r.name), make('div', 'pc-meta', r.groups));
+      const track = make('div', 'pc-track'); const bar = make('div', 'pc-bar'); bar.style.width = (r.video_plays / max * 100) + '%';
+      track.append(bar);
+      const num = make('div', 'pc-num'); const v = make('div');
+      v.append(mark(make('strong', '', F.int(r.video_plays)), r, 'video_plays'), make('span', 'pc-meta', ' วิว'));
+      const sp = make('div', 'pc-meta'); sp.append('ใช้ไป ', mark(make('span', '', F.baht(r.spend)), r, 'spend'), ' บาท');
+      num.append(v, sp);
+      row.append(cover(r), who, track, num);
+      return row;
+    }));
+  });
+
   dash.draw('groups', (tbody) => {
     const d = dash.data('bygroup');
     if (d.status !== 'ok') {
       const tr = make('tr'), td = make('td', 'pc-empty', d.status === 'error' ? 'โหลดตารางไม่สำเร็จ' : '—');
-      td.colSpan = 6; tr.append(td); tbody.replaceChildren(tr); return;
+      td.colSpan = 7; tr.append(td); tbody.replaceChildren(tr); return;
     }
     tbody.replaceChildren(...d.data.map((r) => {
       const tr = make('tr'); tr.setAttribute('data-key', r.group);
       const g = make('td'); const dot = make('i', 'pc-dot'); dot.style.background = colorOf(r.group); g.append(dot, r.group);
-      tr.append(g, ...[F.int(r.codes), F.baht(r.spend), r.video_plays ? F.int(r.video_plays) : '–', F.int(r.engaged_view), F.int(r.follows)].map((c) => make('td', '', c)));
+      tr.append(g, ...[F.int(r.codes), F.baht(r.spend), r.video_plays ? F.int(r.video_plays) : '–', F.int(r.engaged_view), F.cpv(r.cost_per_view), F.int(r.follows)].map((c) => make('td', '', c)));
       return tr;
     }));
   });
@@ -267,6 +299,7 @@
     const d = dash.data('clips');
     if (d.status !== 'ok') { fallback(el, d, 'โหลดรายการคลิปไม่สำเร็จ'); return; }
     const cmp = {
+      cpv: (a, c) => (a.cost_per_view ?? 1e9) - (c.cost_per_view ?? 1e9),
       started: (a, c) => c.started.localeCompare(a.started) || c.spend - a.spend
     }[sortKey] || ((a, c) => c[sortKey] - a[sortKey]);
     const rows = spent().sort(cmp);
@@ -276,7 +309,7 @@
       const add = (label, field, text) => { const w = make('div'); w.append(make('span', '', label), mark(make('b', '', text), r, field)); st.append(w); };
       add('ค่าแอด (บาท)', 'spend', F.baht(r.spend));
       if (r.photo) add('เห็นแอด (ครั้ง)', 'impressions', F.int(r.impressions));
-      else { add('วิวทั้งหมด', 'video_plays', F.int(r.video_plays)); add('วิว 6 วิ', 'engaged_view', F.int(r.engaged_view)); }
+      else { add('บาทต่อวิว 6 วิ', 'cost_per_view', F.cpv(r.cost_per_view)); add('วิวทั้งหมด', 'video_plays', F.int(r.video_plays)); add('วิว 6 วิ', 'engaged_view', F.int(r.engaged_view)); }
       add('ไลก์', 'likes', F.int(r.likes));
       add('ติดตามใหม่', 'follows', F.int(r.follows));
       body.append(make('div', 'pc-name', r.name), make('div', 'pc-meta', r.groups), make('div', 'pc-meta', day(r.started)), st);

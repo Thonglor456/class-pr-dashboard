@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>แอดเจนโค้ด TikTok ธันวาคม 2026</title>
+<meta property="og:title" content="แอดเจนโค้ด TikTok ธันวาคม 2026">
+<meta property="og:description" content="ผลแอดรายคลิป อัปเดตทุกเช้า">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b43'/%3E%3Cpath d='M8 23v-6M16 23V9M24 23v-10' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="d3.min.js"></script>
+<script src="app.js"></script>
+</head>
+<body>
+
+<main class="pc">
+  <header id="top">
+    <p class="pc-stamp"><span class="pc-brand">Class Clinic</span><span>อัปเดตล่าสุด <b data-draw="stamp">—</b></span></p>
+    <h1>แอดเจนโค้ด TikTok ธันวาคม 2026</h1>
+    <p class="pc-lede" id="takeaway" lang="th">เดือนนี้ยิงไป <b data-draw="t-n" class="dash-skeleton">—</b> คลิป ตัวที่คุ้มสุดคือ <b data-draw="t-top" class="dash-skeleton">—</b> ใช้เงิน 100 บาท ได้คนดูถึง 6 วินาที <b data-draw="t-top100" class="dash-skeleton">—</b> วิว เทียบกับค่าเฉลี่ย <b data-draw="t-avg" class="dash-skeleton">—</b> วิว</p>
+  </header>
+  <p class="pc-load-error" hidden>โหลดตัวเลขไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง</p>
+
+  <section class="pc-kpis" id="kpis">
+    <div class="pc-panel" id="kpi-spend">
+      <div class="pc-kpi-label">ค่าแอดรวม (บาท)</div>
+      <div class="pc-kpi-value dash-skeleton" data-draw="k-spend">—</div>
+      <div class="pc-kpi-note">1 ธ.ค. ถึง <span data-draw="until">—</span></div>
+    </div>
+    <div class="pc-panel" id="kpi-plays">
+      <div class="pc-kpi-label">วิวทั้งหมด</div>
+      <div class="pc-kpi-value dash-skeleton" data-draw="k-vp">—</div>
+      <div class="pc-kpi-note">นับทุกครั้งที่คลิปเริ่มเล่น</div>
+    </div>
+    <div class="pc-panel" id="kpi-views">
+      <div class="pc-kpi-label">วิวที่ดูถึง 6 วินาที</div>
+      <div class="pc-kpi-value dash-skeleton" data-draw="k-ev">—</div>
+      <div class="pc-kpi-note">เฉลี่ยวิวละ <span data-draw="k-cpv">—</span> บาท</div>
+    </div>
+    <div class="pc-panel" id="kpi-follows">
+      <div class="pc-kpi-label">ผู้ติดตามใหม่</div>
+      <div class="pc-kpi-value dash-skeleton" data-draw="k-fol">—</div>
+      <div class="pc-kpi-note">กดติดตามหลังเห็นแอด</div>
+    </div>
+  </section>
+
+  <section class="pc-panel" id="ranking">
+    <h2>คลิปไหนคุ้มสุด</h2>
+    <p class="pc-sub">เงิน 100 บาท ได้คนดูถึง 6 วินาทีกี่วิว ยิ่งแท่งยาวยิ่งคุ้ม เฉพาะคลิปวิดีโอที่ใช้เงินตั้งแต่ 100 บาท</p>
+    <div class="pc-key"><span><i class="pc-k-good"></i>คุ้มกว่าค่าเฉลี่ย</span><span><i></i>ต่ำกว่าค่าเฉลี่ย</span><span class="pc-only-wide"><i class="pc-k-avg"></i>ค่าเฉลี่ย</span></div>
+    <div class="pc-rank" data-draw="rank"></div>
+  </section>
+
+  <section class="pc-panel" id="daily">
+    <h2>เงินไปอยู่กลุ่มไหน</h2>
+    <p class="pc-sub">ค่าแอดต่อวัน (บาท) แยกสีตามกลุ่มในตาราง วันล่าสุดนับถึงเวลาที่อัปเดต</p>
+    <div class="pc-chart" data-draw="daily"></div>
+    <div class="pc-table-wrap" id="groups">
+      <table class="pc-table">
+        <thead><tr>
+          <th>กลุ่ม</th>
+          <th>แอด</th>
+          <th>ค่าแอด (บาท)</th>
+          <th>วิวทั้งหมด</th>
+          <th>วิว 6 วิ</th>
+          <th>บาทต่อวิว 6 วิ</th>
+          <th>ติดตามใหม่</th>
+        </tr></thead>
+        <tbody data-draw="groups"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="codes">
+    <h2>ทุกคลิปที่ใช้เงินแล้ว</h2>
+    <p class="pc-sub">คลิปเดียวกันที่ยิงหลายแคมเปญ รวมเป็นการ์ดเดียว</p>
+    <div class="pc-controls">
+      <div class="pc-chips" role="group" aria-label="เลือกกลุ่ม">
+        <button type="button" class="pc-chip" data-g="" aria-pressed="true">ทั้งหมด</button>
+        <button type="button" class="pc-chip" data-g="KOL ตัวใหญ่" aria-pressed="false">KOL ตัวใหญ่</button>
+        <button type="button" class="pc-chip" data-g="PR ปกติ" aria-pressed="false">PR ปกติ</button>
+        <button type="button" class="pc-chip" data-g="Class Go" aria-pressed="false">Class Go</button>
+        <button type="button" class="pc-chip" data-g="โพสต์รูป" aria-pressed="false">โพสต์รูป</button>
+      </div>
+      <label>เรียงตาม
+        <select class="dash-select" id="f-sort" aria-label="เรียงตาม">
+          <option value="spend">ค่าแอดมากสุด</option>
+          <option value="video_plays">วิวทั้งหมดมากสุด</option>
+          <option value="engaged_view">วิว 6 วิ มากสุด</option>
+          <option value="cpv">บาทต่อวิว ถูกสุด</option>
+          <option value="follows">ติดตามใหม่มากสุด</option>
+          <option value="started">เริ่มล่าสุด</option>
+        </select>
+      </label>
+    </div>
+    <div class="pc-gallery" data-draw="gallery"></div>
+    <div class="pc-more" hidden><button type="button" class="pc-chip" id="more">ดูคลิปที่เหลือ</button></div>
+  </section>
+
+  <section class="pc-panel" id="waiting">
+    <h2>คลิปที่ยังไม่ได้ใช้เงิน</h2>
+    <p class="pc-sub">เปิดแอดไว้แล้ว แต่ TikTok ยังไม่แบ่งงบให้ หรือยังรอตรวจ</p>
+    <div class="pc-wait" data-draw="waiting"></div>
+  </section>
+
+  <details id="notes" class="pc-notes">
+    <summary>ตัวเลขมาจากไหน และแต่ละกลุ่มคืออะไร</summary>
+    <p class="pc-sub">ตัวเลขมาจากรายงานใน TikTok Ads อัปเดตวันละครั้งช่วงเช้า เวลาอัปเดตล่าสุดอยู่ด้านบนของหน้า</p>
+    <p class="pc-sub">KOL ตัวใหญ่ คือแคมเปญแยก วันละ 200 บาท (Janlo Talks งบรวม 3,000 บาท) · PR ปกติ คือรวมในแคมเปญ PR (v2) ที่ TikTok เลือกแบ่งงบเอง · Class Go คือแคมเปญของ Class Go · โพสต์รูป คือแคมเปญ Reach 2 รอบ งบ 500 และ 1,000 บาท วัดจากจำนวนครั้งที่เห็นแอด จึงไม่เทียบบาทต่อวิว</p>
+  </details>
+</main>
+</body>
+</html>

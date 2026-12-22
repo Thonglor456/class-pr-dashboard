@@ -314,7 +314,7 @@
       const add = (label, field, text) => { const w = make('div'); w.append(make('span', '', label), mark(make('b', '', text), r, field)); st.append(w); };
       add('ค่าแอด (บาท)', 'spend', F.baht(r.spend));
       if (r.photo) add('เห็นแอด (ครั้ง)', 'impressions', F.int(r.impressions));
-      else { add('บาทต่อวิว 6 วิ', 'cost_per_view', F.cpv(r.cost_per_view)); add('วิวทั้งหมด', 'video_plays', F.int(r.video_plays)); add('วิว 6 วิ', 'engaged_view', F.int(r.engaged_view)); }
+      else { add('วิว 6 วิ ต่อ 100 บาท', 'per100', r.per100 == null ? '–' : F.int(r.per100)); add('วิวทั้งหมด', 'video_plays', F.int(r.video_plays)); add('วิว 6 วิ', 'engaged_view', F.int(r.engaged_view)); }
       add('ไลก์', 'likes', F.int(r.likes));
       add('ติดตามใหม่', 'follows', F.int(r.follows));
       body.append(make('div', 'pc-name', r.name), make('div', 'pc-meta', r.groups), make('div', 'pc-meta', day(r.started)), st);

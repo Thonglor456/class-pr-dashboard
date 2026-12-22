@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <script defer src="d3.min.js"></script>
-<script defer src="app.js?v=2"></script>
+<script defer src="app.js?v=3"></script>
 </head>
 <body>
 
@@ -49,7 +49,7 @@
 
   <section class="pc-panel" id="ranking">
     <h2>คลิปไหนคุ้มสุด</h2>
-    <p class="pc-sub">เงิน 100 บาท ได้คนดูถึง 6 วินาทีกี่วิว ยิ่งแท่งยาวยิ่งคุ้ม เฉพาะคลิปวิดีโอที่ใช้เงินตั้งแต่ 100 บาท</p>
+    <p class="pc-sub">แท่งนี้วัดความคุ้ม ไม่ใช่ยอดวิวรวมหรือยอดเงิน: เงิน 100 บาท ได้คนดูถึง 6 วินาทีกี่วิว ยิ่งยาวยิ่งคุ้ม เฉพาะคลิปวิดีโอที่ใช้เงินตั้งแต่ 100 บาท</p>
     <div class="pc-key"><span><i class="pc-k-good"></i>คุ้มกว่าค่าเฉลี่ย</span><span><i></i>ต่ำกว่าค่าเฉลี่ย</span><span class="pc-only-wide"><i class="pc-k-avg"></i>ค่าเฉลี่ย</span></div>
     <div class="pc-rank" data-draw="rank"></div>
   </section>
@@ -90,7 +90,7 @@
           <option value="spend">ค่าแอดมากสุด</option>
           <option value="video_plays">วิวทั้งหมดมากสุด</option>
           <option value="engaged_view">วิว 6 วิ มากสุด</option>
-          <option value="cpv">บาทต่อวิว ถูกสุด</option>
+          <option value="cpv">คุ้มสุด (วิวต่อ 100 บาท)</option>
           <option value="follows">ติดตามใหม่มากสุด</option>
           <option value="started">เริ่มล่าสุด</option>
         </select>
@@ -109,7 +109,7 @@
   <details id="notes" class="pc-notes">
     <summary>ตัวเลขมาจากไหน และแต่ละกลุ่มคืออะไร</summary>
     <p class="pc-sub">ตัวเลขมาจากรายงานใน TikTok Ads อัปเดตวันละครั้งช่วงเช้า เวลาอัปเดตล่าสุดอยู่ด้านบนของหน้า</p>
-    <p class="pc-sub">KOL ตัวใหญ่ คือแคมเปญแยก วันละ 200 บาท (Janlo Talks งบรวม 3,000 บาท) · PR ปกติ คือโค้ด PR ทุกแคมเปญของเดือนนี้ ที่ TikTok เลือกแบ่งงบเอง · Class Go คือโค้ดของ Class Go ทุกแคมเปญ · โพสต์รูป คือแคมเปญ Reach 2 รอบ งบ 500 และ 1,000 บาท วัดจากจำนวนครั้งที่เห็นแอด จึงไม่เทียบบาทต่อวิว</p>
+    <p class="pc-sub">KOL ตัวใหญ่ คือแคมเปญแยก วันละ 200 บาท (Janlo Talks งบรวม 3,000 บาท) · PR ปกติ คือโค้ด PR ทุกแคมเปญของเดือนนี้ ตั้งแต่ 22 ธ.ค. ล็อกงบคลิปละ 500 บาท · Class Go คือโค้ดของ Class Go ทุกแคมเปญ · โพสต์รูป คือแคมเปญ Reach 2 รอบ งบ 500 และ 1,000 บาท วัดจากจำนวนครั้งที่เห็นแอด จึงไม่เทียบบาทต่อวิว</p>
     <p class="pc-sub">หน้านี้นับเฉพาะแอดที่ยิงจากโค้ดของครีเอเตอร์ ไม่รวมคลิปของเพจเองและแอดไลฟ์</p>
   </details>
 </main>

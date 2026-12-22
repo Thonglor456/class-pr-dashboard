@@ -7,12 +7,12 @@
 <title>แอดเจนโค้ด TikTok ธันวาคม 2026</title>
 <meta property="og:title" content="แอดเจนโค้ด TikTok ธันวาคม 2026">
 <meta property="og:description" content="ผลแอดรายคลิป อัปเดตทุกเช้า">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b43'/%3E%3Cpath d='M8 23v-6M16 23V9M24 23v-10' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23064733'/%3E%3Cpath d='M8 23v-6M16 23V9M24 23v-10' stroke='%23ff8fbd' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&family=Chakra+Petch:wght@700&display=swap">
+<link rel="stylesheet" href="style.css?v=6">
 <script defer src="d3.min.js"></script>
-<script defer src="app.js?v=5"></script>
+<script defer src="app.js?v=6"></script>
 </head>
 <body>
 
@@ -20,40 +20,40 @@
   <header id="top">
     <p class="pc-stamp"><span class="pc-brand">Class Clinic</span><span>อัปเดตล่าสุด <b data-draw="stamp">—</b></span></p>
     <h1>แอดเจนโค้ด TikTok ธันวาคม 2026</h1>
-    <p class="pc-lede" id="takeaway" lang="th">เดือนนี้ยิงไป <b data-draw="t-n" class="dash-skeleton">—</b> คลิป คลิปที่คนดูเยอะสุดคือ <b data-draw="t-top" class="dash-skeleton">—</b> <b data-draw="t-topv" class="dash-skeleton">—</b> วิว</p>
+    <p class="pc-lede" id="takeaway" lang="th">เดือนนี้ยิงไป <b data-draw="t-n" class="dash-skeleton">—</b> คลิป</p>
   </header>
   <p class="pc-load-error" hidden>โหลดตัวเลขไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง</p>
 
+  <section id="ranking">
+    <h2>10 คลิปที่คนดูเยอะสุด</h2>
+    <p class="pc-sub">รูปยิ่งใหญ่ คนยิ่งดูเยอะ ตัวเลขคือวิวทั้งหมดของคลิป</p>
+    <div class="pc-line" data-draw="rank"></div>
+  </section>
+
   <section class="pc-kpis" id="kpis">
-    <div class="pc-panel" id="kpi-spend">
+    <div id="kpi-spend">
       <div class="pc-kpi-label">ค่าแอดรวม (บาท)</div>
       <div class="pc-kpi-value dash-skeleton" data-draw="k-spend">—</div>
       <div class="pc-kpi-note">1 ธ.ค. ถึง <span data-draw="until">—</span></div>
     </div>
-    <div class="pc-panel" id="kpi-plays">
+    <div id="kpi-plays">
       <div class="pc-kpi-label">วิวทั้งหมด</div>
       <div class="pc-kpi-value dash-skeleton" data-draw="k-vp">—</div>
       <div class="pc-kpi-note">นับทุกครั้งที่คลิปเริ่มเล่น</div>
     </div>
-    <div class="pc-panel" id="kpi-views">
+    <div id="kpi-views">
       <div class="pc-kpi-label">วิวที่ดูถึง 6 วินาที</div>
       <div class="pc-kpi-value dash-skeleton" data-draw="k-ev">—</div>
       <div class="pc-kpi-note">เฉลี่ยวิวละ <span data-draw="k-cpv">—</span> บาท</div>
     </div>
-    <div class="pc-panel" id="kpi-follows">
+    <div id="kpi-follows">
       <div class="pc-kpi-label">ผู้ติดตามใหม่</div>
       <div class="pc-kpi-value dash-skeleton" data-draw="k-fol">—</div>
       <div class="pc-kpi-note">กดติดตามหลังเห็นแอด</div>
     </div>
   </section>
 
-  <section class="pc-panel" id="ranking">
-    <h2>10 คลิปที่คนดูเยอะสุด</h2>
-    <p class="pc-sub">แท่งคือวิวทั้งหมดของคลิป ตัวเลขเดียวกับในการ์ดด้านล่าง</p>
-    <div class="pc-rank" data-draw="rank"></div>
-  </section>
-
-  <section class="pc-panel" id="daily">
+  <section id="daily">
     <h2>เงินไปอยู่กลุ่มไหน</h2>
     <p class="pc-sub">ค่าแอดต่อวัน (บาท) แยกสีตามกลุ่มในตาราง วันล่าสุดนับถึงเวลาที่อัปเดต</p>
     <div class="pc-chart" data-draw="daily"></div>
@@ -99,7 +99,7 @@
     <div class="pc-more" hidden><button type="button" class="pc-chip" id="more">ดูคลิปที่เหลือ</button></div>
   </section>
 
-  <section class="pc-panel" id="waiting">
+  <section id="waiting">
     <h2>คลิปที่ยังไม่ได้ใช้เงิน (<span data-draw="n-wait">—</span> คลิป)</h2>
     <p class="pc-sub">เปิดแอดไว้แล้ว แต่ TikTok ยังไม่แบ่งงบให้ หรือยังรอตรวจ</p>
     <div class="pc-wait" data-draw="waiting"></div>

@@ -13,16 +13,12 @@
     raw: {},
     colors: [1, 2, 3, 4, 5].map((i) => 'var(--series-' + i + ')'),
     calc: (id, o) => { calcs[id] = o; },
-    toggleMonth: (m) => {
-      const s = new Set(dash.months); if (s.has(m)) s.delete(m); else s.add(m);
-      if (!s.size) return;
-      dash.months = [...s].sort((a, b) => a - b); pickMonths(); run();
-    },
+    setMonths: (ms) => { dash.months = ms; pickMonths(); run(); },
     data: (id) => state === 'ok' ? {status: 'ok', data: compute(id)} : {status: state, data: null},
     onData: (fn) => hooks.push(fn),
     draw: (name, fn) => { if (fn) draws.push([name, fn]); else run(name); }
   };
-  // Only the ticked months stay in dash.raw, so every figure on the page follows the ticks.
+  // Only the chosen months stay in dash.raw, so every figure on the page follows the choice.
   const pickMonths = () => {
     const {codes, ads, daily} = dash.all, on = (r) => dash.months.includes(r.m), ids = new Set(codes.filter(on).map((c) => c.ad_id));
     dash.raw = {...dash.all, codes: codes.filter(on), ads: ads.filter((a) => ids.has(a.ad_id)), daily: daily.filter(on)};
@@ -57,6 +53,7 @@
           group: c.group || 'อื่น ๆ',
           started: c.started || '',
           cover: c.cover || '',
+          item: c.item || '',
           campaign_name: a.campaign_name,
           spend: a.spend,
           video_plays: a.video_plays,
@@ -128,6 +125,7 @@
     if (!r.cover) return make('div', 'ph');
     const img = make('img'); img.src = r.cover; img.alt = 'ปกคลิป ' + r.name; img.loading = 'lazy'; return img;
   };
+  const postUrl = (r) => 'https://www.tiktok.com/@/' + (isPhoto(r.group) ? 'photo/' : 'video/') + r.item;
   const day = (s) => s ? 'เริ่ม ' + (+s.slice(8, 10)) + ' ธ.ค.' : '';
   const fallback = (el, d, msg) => { el.replaceChildren(make('p', 'pc-empty', d.status === 'error' ? msg : '—')); };
   const isPhoto = (g) => g === 'โพสต์รูป';
@@ -166,16 +164,13 @@
 
   const MONTHS = {11: 'พฤศจิกายน', 12: 'ธันวาคม'};
   dash.draw('months', (el) => {
-    if (!ready()) return;
-    const had = el.contains(document.activeElement) ? document.activeElement.value : null;
-    el.replaceChildren(...[...new Set(dash.all.codes.map((c) => c.m))].sort((a, b) => a - b).map((m) => {
-      const l = make('label', 'tick'), i = make('input'); i.type = 'checkbox'; i.value = m; i.checked = dash.months.includes(m);
-      // The last ticked month stays ticked: an empty page would say nothing.
-      i.addEventListener('change', () => { picked = null; dash.toggleMonth(m); i.checked = dash.months.includes(m); });
-      const n = new Set(dash.all.codes.filter((c) => c.m === m).map((c) => c.cover || c.ad_id)).size;
-      l.append(i, make('span', '', MONTHS[m]), make('small', '', n + ' คลิป')); return l;
-    }));
-    if (had) el.querySelector('input[value="' + had + '"]')?.focus();
+    if (!ready() || el.options.length) return;
+    const count = (ms) => new Set(dash.all.codes.filter((c) => ms.includes(c.m)).map((c) => c.cover || c.ad_id)).size;
+    const ms = [...new Set(dash.all.codes.map((c) => c.m))].sort((a, b) => b - a);
+    const opts = [...ms.map((m) => [String(m), MONTHS[m], [m]]), ['all', 'ทุกเดือน', ms]];
+    el.replaceChildren(...opts.map(([v, label, set]) => { const o = make('option', '', label + ' (' + count(set) + ' คลิป)'); o.value = v; return o; }));
+    el.value = String(dash.months[0]);
+    el.addEventListener('change', () => { picked = null; dash.setMonths(opts.find(([v]) => v === el.value)[2]); });
   });
   dash.draw('reel', (el) => {
     if (!ready() || el.childElementCount) return;
@@ -258,7 +253,9 @@
     if (inSheet) { const x = make('button', 'step close', 'ปิด'); x.type = 'button'; x.dataset.act = 'close'; x.addEventListener('click', () => sheet.close()); nav.append(x); }
     info.append(make('h3', '', r.name), make('p', 'who', [r.groups.join(' + '), day(r.started)].filter(Boolean).join(', ')), lead);
     pic.append(dl);
-    el.replaceChildren(info, pic, nav);
+    const post = make('a', 'post', r.photo ? 'เปิดโพสต์บน TikTok' : 'เปิดคลิปบน TikTok'); post.dataset.act = 'post';
+    if (r.item) { post.href = postUrl(r); post.target = '_blank'; post.rel = 'noopener noreferrer'; } else post.hidden = true;
+    el.replaceChildren(info, pic, post, nav);
     if (had) (el.querySelector('[data-act="' + had + '"]:not(:disabled)') || el.querySelector('.step:not(:disabled)'))?.focus();
   };
   dash.draw('panel', (el) => { if (!ready()) { el.replaceChildren(); return; } fill(el, false); fill(sheet, true); });
@@ -343,6 +340,7 @@
     el.replaceChildren(...list.map((r) => {
       const it = make('div', 'wait-item'), t = make('div');
       t.append(make('div', 'name', r.name), make('div', 'meta', [r.groups[0], day(r.started)].filter(Boolean).join(', ')));
+      if (r.item) { const a = make('a', 'post-link', 'เปิดบน TikTok'); a.href = postUrl(r); a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', 'เปิด ' + r.name + ' บน TikTok'); t.append(a); }
       it.append(cover(r), t); return it;
     }));
   });

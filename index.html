@@ -10,9 +10,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b3d2c'/%3E%3Cpath d='M8 23v-6M16 23V9M24 23v-10' stroke='%23ffcb3d' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Figtree:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <script defer src="d3.min.js"></script>
-<script defer src="app.js?v=9"></script>
+<script defer src="app.js?v=10"></script>
 </head>
 <body>
 <header class="top">
@@ -20,7 +20,7 @@
   <div class="wrap">
     <p class="stamp"><b>Class Clinic</b><span>อัปเดต <span data-draw="stamp">—</span></span></p>
     <h1>คลิป PR บน TikTok</h1>
-    <fieldset class="months"><legend>เดือนของโค้ด (ติ๊กได้มากกว่า 1 เดือน)</legend><div data-draw="months"></div></fieldset>
+    <label class="months">เดือน <select data-draw="months"></select></label>
     <div class="chips" role="group" aria-label="เลือกกลุ่มคลิป" data-draw="chips"></div>
     <dl class="totals" data-draw="totals" aria-live="polite"></dl>
   </div>
@@ -78,7 +78,7 @@
     <summary>ตัวเลขมาจากไหน และแต่ละกลุ่มคืออะไร</summary>
     <p class="sub">ตัวเลขมาจากรายงานใน TikTok Ads อัปเดตวันละครั้งช่วงเช้า เวลาอัปเดตล่าสุดอยู่ด้านบนของหน้า</p>
     <p class="sub">KOL ตัวใหญ่ คือแคมเปญแยก วันละ 200 บาท (Janlo Talks งบรวม 3,000 บาท) · PR ปกติ คือโค้ด PR ทั่วไป ตั้งแต่ 22 ธ.ค. ล็อกงบคลิปละ 500 บาท · Class Go คือโค้ดในแคมเปญ Class Go · โพสต์รูป คือแคมเปญ Reach 2 รอบ งบ 500 และ 2,000 บาท วัดจากจำนวนครั้งที่เห็นแอด จึงไม่เทียบบาทต่อวิว</p>
-    <p class="sub">เดือนที่ติ๊กคือช่องเดือนที่โค้ดอยู่ในชีททีม ไม่ใช่วันที่ยิง ค่าแอดและวิวของทั้งสองเดือนนับตั้งแต่ 2 ธ.ค. 2026 หน้านี้ไม่รวมคลิปของเพจเองและแอดไลฟ์</p>
+    <p class="sub">เดือนที่เลือกคือช่องเดือนที่โค้ดอยู่ในชีททีม ไม่ใช่วันที่ยิง ค่าแอดและวิวของทั้งสองเดือนนับตั้งแต่ 2 ธ.ค. 2026 หน้านี้ไม่รวมคลิปของเพจเองและแอดไลฟ์</p>
   </details>
 </main>
 <dialog class="panel" id="sheet" aria-label="ตัวเลขของคลิปที่เลือก"></dialog>

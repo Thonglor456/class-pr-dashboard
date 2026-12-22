@@ -13,16 +13,27 @@
     raw: {},
     colors: [1, 2, 3, 4, 5].map((i) => 'var(--series-' + i + ')'),
     calc: (id, o) => { calcs[id] = o; },
+    toggleMonth: (m) => {
+      const s = new Set(dash.months); if (s.has(m)) s.delete(m); else s.add(m);
+      if (!s.size) return;
+      dash.months = [...s].sort((a, b) => a - b); pickMonths(); run();
+    },
     data: (id) => state === 'ok' ? {status: 'ok', data: compute(id)} : {status: state, data: null},
     onData: (fn) => hooks.push(fn),
     draw: (name, fn) => { if (fn) draws.push([name, fn]); else run(name); }
+  };
+  // Only the ticked months stay in dash.raw, so every figure on the page follows the ticks.
+  const pickMonths = () => {
+    const {codes, ads, daily} = dash.all, on = (r) => dash.months.includes(r.m), ids = new Set(codes.filter(on).map((c) => c.ad_id));
+    dash.raw = {...dash.all, codes: codes.filter(on), ads: ads.filter((a) => ids.has(a.ad_id)), daily: daily.filter(on)};
+    for (const k in cache) delete cache[k];
   };
   const go = () => { hooks.forEach((f) => f()); run(); };
   addEventListener('DOMContentLoaded', async () => {
     try {
       const r = await fetch('data.json?t=' + Date.now());
       if (!r.ok) throw new Error(r.status);
-      dash.raw = await r.json(); state = 'ok';
+      dash.all = await r.json(); dash.months = [Math.max(...dash.all.codes.map((c) => c.m))]; pickMonths(); state = 'ok';
     } catch (e) { state = 'error'; }
     if (state === 'ok') go();
     else { document.querySelectorAll('.load-error').forEach((e) => { e.hidden = false; }); draws.filter(([n]) => n !== 'stamp' && n !== 'until').forEach(([n]) => run(n)); }
@@ -153,8 +164,28 @@
   const rows = () => clipsOf(group).filter((r) => r.spend > 0).sort(SORTS[sort].cmp);
   const sheet = $('#sheet'), small = matchMedia('(max-width: 1023px)');
 
+  const MONTHS = {11: 'พฤศจิกายน', 12: 'ธันวาคม'};
+  dash.draw('months', (el) => {
+    if (!ready()) return;
+    const had = el.contains(document.activeElement) ? document.activeElement.value : null;
+    el.replaceChildren(...[...new Set(dash.all.codes.map((c) => c.m))].sort((a, b) => a - b).map((m) => {
+      const l = make('label', 'tick'), i = make('input'); i.type = 'checkbox'; i.value = m; i.checked = dash.months.includes(m);
+      // The last ticked month stays ticked: an empty page would say nothing.
+      i.addEventListener('change', () => { picked = null; dash.toggleMonth(m); i.checked = dash.months.includes(m); });
+      const n = new Set(dash.all.codes.filter((c) => c.m === m).map((c) => c.cover || c.ad_id)).size;
+      l.append(i, make('span', '', MONTHS[m]), make('small', '', n + ' คลิป')); return l;
+    }));
+    if (had) el.querySelector('input[value="' + had + '"]')?.focus();
+  });
+  dash.draw('reel', (el) => {
+    if (!ready() || el.childElementCount) return;
+    const pics = [...new Set(dash.all.codes.filter((c) => c.m === 12 && c.cover).map((c) => c.cover))].slice(0, 24);
+    el.replaceChildren(...pics.map((src) => { const i = make('img'); i.src = src; i.alt = ''; return i; }));
+  });
+
   dash.draw('chips', (el) => {
     if (!ready()) return;
+    if (group && !clipsOf(group).some((r) => r.spend > 0)) group = '';
     const gs = ['', ...F.groups.filter((g) => clipsOf(g).some((r) => r.spend > 0))];
     el.replaceChildren(...gs.map((g) => {
       const b = make('button', 'chip', g || 'ทุกกลุ่ม'); b.type = 'button'; b.setAttribute('aria-pressed', String(g === group));
